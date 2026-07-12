@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product — GPD Classic Booty</title>
+<meta name="description" content="Shop luxury fashion at GPD Classic Booty — premium quality, free shipping over $100, easy 30-day returns.">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="page-head" style="padding:28px 0">
+  <div class="container">
+    <div class="crumbs" id="pdp-crumbs"><a href="index.html">Home</a> / <a href="shop.html">Shop</a></div>
+  </div>
+</div>
+
+<section class="section" id="pdp-root">
+  <div class="container">
+    <div class="pdp" id="pdp"></div>
+
+    <div class="tabs" id="pdp-tabs">
+      <div class="tab-btns">
+        <button class="active" data-tab="desc">Description</button>
+        <button data-tab="specs">Specifications</button>
+        <button data-tab="reviews">Reviews</button>
+        <button data-tab="shipping">Shipping & Returns</button>
+      </div>
+      <div class="tab-panel active" id="tab-desc"></div>
+      <div class="tab-panel" id="tab-specs"></div>
+      <div class="tab-panel" id="tab-reviews"></div>
+      <div class="tab-panel" id="tab-shipping">
+        <div class="prose">
+          <h3>Shipping</h3>
+          <p>Free standard shipping on orders over $100. Monrovia: 1–2 business days · Liberia: 2–4 days · West Africa: 4–7 days · International: 5–10 days. Express options available at checkout.</p>
+          <h3>Returns</h3>
+          <p>30-day returns on unworn items with tags attached. Refunds are processed within 5 business days of receipt. See our <a href="returns.html" class="gold-text">Return & Refund Policy</a>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" style="padding-bottom:0" id="fbt-section">
+      <div class="section-head"><div><span class="kicker">Complete the Look</span><h2>Frequently Bought Together</h2></div></div>
+      <div class="product-grid" id="fbt-grid"></div>
+    </div>
+
+    <div class="section" style="padding-bottom:0">
+      <div class="section-head"><div><span class="kicker">More Like This</span><h2>Related Products</h2></div></div>
+      <div class="product-grid" id="related-grid"></div>
+    </div>
+
+    <div class="section" style="padding-bottom:0" id="recent-section">
+      <div class="section-head"><div><span class="kicker">Your History</span><h2>Recently Viewed</h2></div></div>
+      <div class="product-grid" id="recent-grid"></div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/product.js"></script>
+</body>
+</html>

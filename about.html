@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — GPD Classic Booty</title>
+<meta name="description" content="The story of GPD Classic Booty — luxury fashion from Monrovia, Liberia to the world. Our mission, values and team.">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="page-head">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> / About Us</div>
+    <h1>From Monrovia, With Gold</h1>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container grid-2" style="align-items:center">
+    <div class="prose">
+      <span class="kicker" style="color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:.75rem;font-weight:700">Our Story</span>
+      <h2 style="margin-top:8px">Luxury shouldn't need a passport.</h2>
+      <p>GPD Classic Booty began as a single curated rail in Monrovia's Waterside Market with one belief: West Africa deserves world-class fashion, and the world deserves West African style.</p>
+      <p>Today we design and curate clothing, shoes, bags, watches, jewelry and beauty for over 25,000 customers in 40+ countries — while keeping our heart, our team and our standards rooted in Liberia.</p>
+      <p>Every piece is quality-checked twice, packed in our signature black-and-gold boxes, and backed by a 30-day no-drama return promise.</p>
+    </div>
+    <img id="about-img" alt="The GPD Classic Booty atelier" style="border-radius:16px;box-shadow:var(--shadow-2)">
+  </div>
+</section>
+
+<section class="section section-cream">
+  <div class="container">
+    <div class="section-head"><div><span class="kicker">What We Stand For</span><h2>Our Values</h2></div></div>
+    <div class="value-grid">
+      <div class="value-card"><div class="ico">✨</div><h3>Uncompromising Quality</h3><p class="muted">Premium materials, double quality checks, and warranties we actually honor.</p></div>
+      <div class="value-card"><div class="ico">🤝</div><h3>Community First</h3><p class="muted">We fund tailoring apprenticeships in Monrovia and hire locally at every level.</p></div>
+      <div class="value-card"><div class="ico">🌍</div><h3>Global Standards</h3><p class="muted">World-class logistics, secure payments and service that competes with any capital city.</p></div>
+      <div class="value-card"><div class="ico">💛</div><h3>Honest Pricing</h3><p class="muted">Luxury quality without luxury markups. No games, no fake discounts.</p></div>
+      <div class="value-card"><div class="ico">♻️</div><h3>Conscious Choices</h3><p class="muted">Recycled fabrics where possible, vegan options, and packaging that's 90% recyclable.</p></div>
+      <div class="value-card"><div class="ico">⚡</div><h3>Speed & Care</h3><p class="muted">1–2 day delivery in Monrovia, live-chat stylists, and SMS updates on every order.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><span class="kicker">The People</span><h2>Meet the Team</h2></div></div>
+    <div class="team-grid" id="team-grid"></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="newsletter">
+      <h2>Want to build this with us?</h2>
+      <p style="color:rgba(255,255,255,.7)">We're hiring across Monrovia and remote Africa.</p>
+      <a class="btn btn-gold" href="careers.html">See Open Roles</a>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("about-img").src = GPD.bannerImage("Est. Monrovia", "#241d0e", "#6a4a10", 700, 560);
+  const team = [
+    ["G. P. Dennis", "Founder & Creative Director"],
+    ["Ama Diallo", "Head of Styling"],
+    ["Kwame Mensah", "Head of Merchandising"],
+    ["Sarah Kollie", "Customer Experience Lead"]
+  ];
+  document.getElementById("team-grid").innerHTML = team.map(([n, r]) => `
+    <div class="value-card text-center">
+      <span class="avatar" style="width:72px;height:72px;font-size:1.6rem;margin:0 auto 14px">${n[0]}</span>
+      <h3 style="font-size:1.1rem;margin:0">${n}</h3><p class="muted" style="margin:4px 0 0">${r}</p>
+    </div>`).join("");
+});
+</script>
+</body>
+</html>

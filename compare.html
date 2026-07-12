@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compare Products — GPD Classic Booty</title>
+<meta name="description" content="Compare products side by side at GPD Classic Booty.">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="page-head">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> / Compare</div>
+    <h1>Compare Products</h1>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="empty-state hidden" id="cmp-empty">
+      <div class="big">⇄</div>
+      <h3>Nothing to compare yet</h3>
+      <p class="muted">Use the ⇄ button on any product card to add up to 4 products.</p>
+      <a class="btn btn-gold" href="shop.html">Browse Products</a>
+    </div>
+    <div class="compare-wrap"><div id="cmp-table"></div></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  function render() {
+    const items = GPD.compare.ids().map(GPD.getProduct).filter(Boolean);
+    document.getElementById("cmp-empty").classList.toggle("hidden", items.length > 0);
+    const box = document.getElementById("cmp-table");
+    if (!items.length) { box.innerHTML = ""; return; }
+    const row = (label, fn) => `<tr><td>${label}</td>${items.map(fn).join("")}</tr>`;
+    box.innerHTML = `<table class="compare-table">
+      ${row("", p => `<td>
+        <a href="product.html?id=${p.id}"><img src="${GPD.productImage(p)}" alt="${p.name}"></a><br>
+        <a href="product.html?id=${p.id}"><b>${p.name}</b></a><br>
+        <button class="btn btn-outline btn-sm mt-1" data-rm="${p.id}">Remove</button>
+      </td>`)}
+      ${row("Price", p => `<td><b>${GPD.money(p.price)}</b>${p.oldPrice ? `<br><small class="muted" style="text-decoration:line-through">${GPD.money(p.oldPrice)}</small>` : ""}</td>`)}
+      ${row("Rating", p => `<td>${GPD.stars(p.rating, p.reviews)}</td>`)}
+      ${row("Category", p => `<td>${GPD.catName(p.category)}</td>`)}
+      ${row("Colors", p => `<td>${p.colors.join(", ")}</td>`)}
+      ${row("Sizes", p => `<td>${p.sizes.join(", ")}</td>`)}
+      ${row("Availability", p => `<td>${p.stock > 0 ? '<span class="stock-ok">In stock</span>' : '<span class="stock-low">Out of stock</span>'}</td>`)}
+      ${row("Details", p => `<td style="font-size:.85rem;color:var(--gray-5)">${Object.entries(p.specs || {}).slice(0, 3).map(([k, v]) => `<b>${k}:</b> ${v}`).join("<br>")}</td>`)}
+      ${row("", p => `<td><div data-id="${p.id}"><button class="btn btn-primary btn-sm" data-act="add">Add to Cart</button></div></td>`)}
+    </table>`;
+    box.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { GPD.compare.toggle(b.dataset.rm); render(); });
+  }
+  render();
+});
+</script>
+</body>
+</html>

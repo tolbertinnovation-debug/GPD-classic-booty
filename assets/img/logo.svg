@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 348 64" role="img" aria-label="GPD Classic Booty">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e6c76a"/>
+      <stop offset="1" stop-color="#a87900"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="8" width="48" height="48" rx="10" fill="#0a0a0a"/>
+  <text x="26" y="42" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700" fill="url(#g)" text-anchor="middle" letter-spacing="1">GPD</text>
+  <text x="60" y="36" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="currentColor" letter-spacing="1">CLASSIC BOOTY</text>
+  <text x="61" y="52" font-family="system-ui, sans-serif" font-size="9" fill="#a87900" letter-spacing="4">LUXURY · FASHION · LIFESTYLE</text>
+</svg>

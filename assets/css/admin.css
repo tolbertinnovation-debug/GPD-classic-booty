@@ -1,0 +1,80 @@
+/* GPD Classic Booty — Admin panel */
+:root {
+  --surface-1: #fcfcfb;   /* chart surface */
+  --page: #f4f3ef;
+  --ink-p: #0b0b0b;
+  --ink-s: #52514e;
+  --ink-m: #898781;
+  --grid: #e1e0d9;
+  --baseline: #c3c2b7;
+  --series-1: #a87900;    /* gold  (validated) */
+  --series-2: #2a78d6;    /* blue  (validated) */
+  --series-3: #1baf7a;    /* teal  (validated; needs direct labels) */
+  --series-4: #4a3aa7;    /* violet (validated) */
+}
+body.admin { background: var(--page); }
+
+.admin-shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+.admin-side {
+  background: var(--black); color: rgba(255,255,255,.75); padding: 22px 0;
+  display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh;
+}
+.admin-side .logo { padding: 0 22px 20px; border-bottom: 1px solid rgba(255,255,255,.1); margin-bottom: 14px; }
+.admin-side nav button {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+  background: none; border: none; color: inherit; padding: 12px 22px; font-size: .93rem;
+  border-left: 3px solid transparent;
+}
+.admin-side nav button:hover { background: rgba(255,255,255,.06); color: #fff; }
+.admin-side nav button.active { border-left-color: var(--gold-bright); background: rgba(201,162,39,.12); color: var(--gold-light); font-weight: 600; }
+.admin-side .foot { margin-top: auto; padding: 16px 22px; font-size: .8rem; color: rgba(255,255,255,.4); }
+
+.admin-main { padding: 28px 32px; min-width: 0; }
+.admin-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; flex-wrap: wrap; }
+.admin-topbar h1 { margin: 0; font-size: 1.6rem; }
+.admin-sec { display: none; }
+.admin-sec.active { display: block; }
+
+.stat-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.stat-tile { background: var(--surface-1); border: 1px solid var(--grid); border-radius: 12px; padding: 18px 20px; }
+.stat-tile .label { font-size: .78rem; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ink-m); }
+.stat-tile .value { font-size: 1.75rem; font-weight: 700; color: var(--ink-p); margin: 4px 0 2px; }
+.stat-tile .delta { font-size: .82rem; color: #006300; font-weight: 600; }
+
+.chart-card { background: var(--surface-1); border: 1px solid var(--grid); border-radius: 12px; padding: 20px; margin-bottom: 22px; }
+.chart-card h3 { font-family: var(--sans); font-size: .95rem; margin: 0 0 4px; color: var(--ink-p); }
+.chart-card .sub { font-size: .8rem; color: var(--ink-m); margin: 0 0 14px; }
+.chart-row { display: grid; grid-template-columns: 1.5fr 1fr; gap: 22px; }
+.viz-tooltip {
+  position: fixed; z-index: 999; pointer-events: none; background: #0b0b0b; color: #fff;
+  border-radius: 8px; padding: 8px 12px; font-size: .8rem; box-shadow: 0 6px 20px rgba(0,0,0,.25);
+  opacity: 0; transition: opacity .12s;
+}
+.viz-tooltip b { color: #e6c76a; }
+
+.admin-table-wrap { background: var(--surface-1); border: 1px solid var(--grid); border-radius: 12px; overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; min-width: 640px; }
+.admin-table th { text-align: left; font-size: .72rem; letter-spacing: 1.4px; text-transform: uppercase; color: var(--ink-m); padding: 13px 16px; border-bottom: 1px solid var(--grid); }
+.admin-table td { padding: 12px 16px; border-bottom: 1px solid var(--gray-1); font-size: .9rem; vertical-align: middle; }
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-table img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; }
+.admin-table select { padding: 6px 8px; border-radius: 7px; border: 1px solid var(--grid); }
+.low-stock { color: #d03b3b; font-weight: 700; }
+
+.admin-login { max-width: 420px; margin: 10vh auto; }
+.admin-actions { display: flex; gap: 8px; }
+.admin-actions button { border: 1px solid var(--grid); background: #fff; border-radius: 7px; padding: 6px 10px; font-size: .82rem; }
+.admin-actions button:hover { border-color: var(--gold); color: var(--gold); }
+.admin-actions button.danger:hover { border-color: #d03b3b; color: #d03b3b; }
+
+@media (max-width: 980px) {
+  .admin-shell { grid-template-columns: 1fr; }
+  .admin-side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .admin-side nav { display: flex; flex-wrap: wrap; }
+  .admin-side nav button { width: auto; padding: 10px 14px; border-left: none; }
+  .admin-side .foot { display: none; }
+  .stat-tiles { grid-template-columns: repeat(2, 1fr); }
+  .chart-row { grid-template-columns: 1fr; }
+  .admin-main { padding: 20px 16px; }
+}
+@media (max-width: 560px) { .stat-tiles { grid-template-columns: 1fr; } }

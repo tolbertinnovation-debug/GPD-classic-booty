@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account — GPD Classic Booty</title>
+<meta name="description" content="Manage your GPD Classic Booty account: orders, wishlist, addresses, loyalty points and profile.">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="page-head">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> / Account</div>
+    <h1 id="account-title">My Account</h1>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <!-- AUTH (logged out) -->
+    <div id="auth-view" class="hidden">
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button id="tab-login" class="active">Sign In</button>
+          <button id="tab-register">Create Account</button>
+        </div>
+
+        <form id="login-form">
+          <div class="field mb-2"><label for="li-email">Email</label><input id="li-email" type="email" required></div>
+          <div class="field mb-2"><label for="li-pass">Password</label><input id="li-pass" type="password" required></div>
+          <button class="btn btn-primary btn-block" type="submit">Sign In</button>
+          <p class="muted text-center" style="font-size:.85rem;margin-top:14px">🔒 Secured with encrypted sessions</p>
+        </form>
+
+        <form id="register-form" class="hidden">
+          <div class="field mb-2"><label for="rg-name">Full name</label><input id="rg-name" required></div>
+          <div class="field mb-2"><label for="rg-email">Email</label><input id="rg-email" type="email" required></div>
+          <div class="field mb-2"><label for="rg-pass">Password (min 6 characters)</label><input id="rg-pass" type="password" minlength="6" required></div>
+          <div class="field mb-2"><label for="rg-ref">Referral code (optional — earns you 50 points)</label><input id="rg-ref" placeholder="GPD-XXXXX"></div>
+          <button class="btn btn-gold btn-block" type="submit">Create Account</button>
+          <p class="muted text-center" style="font-size:.85rem;margin-top:14px">Join the Gold List loyalty program automatically ✨</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- DASHBOARD (logged in) -->
+    <div id="dash-view" class="account-layout hidden">
+      <aside class="account-nav" id="account-nav">
+        <button data-sec="overview" class="active">🏠 Overview</button>
+        <button data-sec="orders">📦 Order History</button>
+        <button data-sec="wishlist">♥ Wishlist</button>
+        <button data-sec="addresses">📍 Saved Addresses</button>
+        <button data-sec="profile">👤 Profile Settings</button>
+        <button id="logout-btn">🚪 Sign Out</button>
+      </aside>
+
+      <div>
+        <div id="sec-overview" class="acct-sec"></div>
+        <div id="sec-orders" class="acct-sec hidden"></div>
+        <div id="sec-wishlist" class="acct-sec hidden"></div>
+        <div id="sec-addresses" class="acct-sec hidden"></div>
+        <div id="sec-profile" class="acct-sec hidden"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/account.js"></script>
+</body>
+</html>

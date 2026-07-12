@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lookbook — GPD Classic Booty</title>
+<meta name="description" content="The GPD Classic Booty fashion lookbook — curated seasonal looks styled by our team and community.">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="page-head">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> / Lookbook</div>
+    <h1>The Gold Standard Lookbook</h1>
+    <p style="color:rgba(255,255,255,.6);margin:8px 0 0">Season 2026 · Styled in Monrovia</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="lookbook-grid" id="lb-grid"></div>
+    <div class="text-center mt-4">
+      <a class="btn btn-gold" href="shop.html">Shop All Looks</a>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const looks = [
+    ["Boardroom Gold", "#1a1a1a", "#4a4a44", 520], ["Golden Hour", "#6a4a00", "#c9a227", 640],
+    ["Street Royalty", "#101820", "#3a4a5a", 460], ["Date Night Edit", "#40101f", "#8a3a56", 600],
+    ["Weekend Voyager", "#2a3020", "#5a6a40", 520], ["Gym to Brunch", "#0e3a2a", "#2a7a5a", 460],
+    ["Monrovia Nights", "#241d0e", "#6a4a10", 640], ["The Minimalist", "#33322e", "#6a6860", 500],
+    ["Beauty in Bloom", "#7a1f4a", "#c05a8a", 560]
+  ];
+  document.getElementById("lb-grid").innerHTML = looks.map(([t, a, b, h]) => `
+    <a class="lookbook-item" href="shop.html?q=${encodeURIComponent(t.split(" ")[0])}">
+      <img src="${GPD.bannerImage(t, a, b, 500, h)}" alt="${t} look">
+      <span class="cap">${t}</span>
+    </a>`).join("");
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — GPD Classic Booty</title>
+<meta name="description" content="Answers about delivery, payments (including MTN & Orange Money), returns, sizing and the Gold List loyalty program.">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="page-head">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> / FAQ</div>
+    <h1>Frequently Asked Questions</h1>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container" style="max-width:840px">
+    <div id="faq-list"></div>
+    <div class="newsletter mt-4" style="text-align:center">
+      <h2 style="font-size:1.5rem">Still have a question?</h2>
+      <p style="color:rgba(255,255,255,.7)">Our stylists answer live chat in under a minute.</p>
+      <a class="btn btn-gold" href="contact.html">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("faq-list").innerHTML = GPD.FAQS.map(f =>
+    `<details class="faq-item"><summary>${f.q}</summary><div class="faq-body">${f.a}</div></details>`).join("");
+});
+</script>
+</body>
+</html>

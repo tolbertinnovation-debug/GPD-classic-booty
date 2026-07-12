@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Wishlist — GPD Classic Booty</title>
+<meta name="description" content="Your saved favorites at GPD Classic Booty.">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="page-head">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> / Wishlist</div>
+    <h1>My Wishlist ♥</h1>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="empty-state hidden" id="wl-empty">
+      <div class="big">♥</div>
+      <h3>Nothing saved yet</h3>
+      <p class="muted">Tap the heart on any product to keep it here.</p>
+      <a class="btn btn-gold" href="shop.html">Discover Products</a>
+    </div>
+    <div class="product-grid" id="wl-grid"></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const render = () => {
+    const items = GPD.wishlist.ids().map(GPD.getProduct).filter(Boolean);
+    document.getElementById("wl-empty").classList.toggle("hidden", items.length > 0);
+    document.getElementById("wl-grid").innerHTML = items.map(GPD.productCard).join("");
+  };
+  render();
+  document.getElementById("wl-grid").addEventListener("click", e => {
+    if (e.target.closest('[data-act="wish"]')) setTimeout(render, 50);
+  });
+});
+</script>
+</body>
+</html>

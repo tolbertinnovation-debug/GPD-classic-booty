@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Careers — GPD Classic Booty</title>
+<meta name="description" content="Join GPD Classic Booty. Open roles in Monrovia and remote across Africa — merchandising, marketing, operations and more.">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="page-head">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> / Careers</div>
+    <h1>Build the Future of African Fashion</h1>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container" style="max-width:900px">
+    <div class="prose mb-3">
+      <p>We're a fast-growing team of stylists, builders and operators headquartered in Monrovia. We pay competitively, promote from within, and every teammate gets a quarterly wardrobe allowance (yes, really).</p>
+    </div>
+    <div id="jobs-list"></div>
+    <div class="panel mt-3 text-center">
+      <h3>Don't see your role?</h3>
+      <p class="muted">Send your CV and a note to <b>careers@gpdclassicbooty.com</b> — we read every one.</p>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("jobs-list").innerHTML = GPD.JOBS.map(j => `
+    <div class="job-card">
+      <div><b style="font-size:1.05rem">${j.title}</b><br><small class="muted">${j.dept} · ${j.loc} · ${j.type}</small></div>
+      <a class="btn btn-outline btn-sm" href="mailto:careers@gpdclassicbooty.com?subject=${encodeURIComponent("Application: " + j.title)}">Apply →</a>
+    </div>`).join("");
+});
+</script>
+</body>
+</html>

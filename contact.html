@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — GPD Classic Booty</title>
+<meta name="description" content="Get in touch with GPD Classic Booty — live chat, email, phone or visit our Monrovia flagship on Broad Street.">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="page-head">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> / Contact</div>
+    <h1>We'd Love to Hear From You</h1>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container contact-grid">
+    <div>
+      <div class="info-card"><div class="ico">📍</div><div><b>Flagship Store</b><br><span class="muted">Broad Street, Monrovia, Liberia<br>Mon–Sat 9:00–20:00 · Sun 12:00–18:00</span></div></div>
+      <div class="info-card"><div class="ico">📞</div><div><b>Phone & WhatsApp</b><br><span class="muted">+231 77 000 0000<br>Mon–Sat 8:00–22:00 GMT</span></div></div>
+      <div class="info-card"><div class="ico">✉️</div><div><b>Email</b><br><span class="muted">hello@gpdclassicbooty.com<br>Replies within 24 hours</span></div></div>
+      <div class="info-card"><div class="ico">💬</div><div><b>Live Chat</b><br><span class="muted">Tap the gold bubble bottom-right — typical reply under a minute.</span></div></div>
+    </div>
+
+    <form class="panel" id="contact-form">
+      <h3 style="margin-top:0">Send us a message</h3>
+      <div class="form-grid">
+        <div class="field"><label for="ct-name">Name *</label><input id="ct-name" required></div>
+        <div class="field"><label for="ct-email">Email *</label><input id="ct-email" type="email" required></div>
+        <div class="field full"><label for="ct-topic">Topic</label>
+          <select id="ct-topic">
+            <option>Order support</option><option>Sizing advice</option><option>Returns & refunds</option>
+            <option>Wholesale / partnership</option><option>Press</option><option>Something else</option>
+          </select></div>
+        <div class="field full"><label for="ct-msg">Message *</label><textarea id="ct-msg" rows="5" required></textarea></div>
+      </div>
+      <button class="btn btn-gold mt-2" type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+document.getElementById("contact-form").addEventListener("submit", e => {
+  e.preventDefault();
+  e.target.innerHTML = '<div class="empty-state"><div class="big">💌</div><h3>Message sent!</h3><p class="muted">Our team will reply within 24 hours. For anything urgent, use live chat.</p></div>';
+});
+</script>
+</body>
+</html>

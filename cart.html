@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Cart — GPD Classic Booty</title>
+<meta name="description" content="Review your cart, apply coupon codes, calculate shipping and check out securely at GPD Classic Booty.">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="page-head">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> / Cart</div>
+    <h1>Your Shopping Cart</h1>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="empty-state hidden" id="cart-empty">
+      <div class="big">🛒</div>
+      <h3>Your cart is empty</h3>
+      <p class="muted">Fill it with something golden.</p>
+      <a class="btn btn-gold" href="shop.html">Start Shopping</a>
+    </div>
+
+    <div class="cart-layout" id="cart-layout">
+      <div>
+        <table class="cart-table">
+          <thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Total</th><th></th></tr></thead>
+          <tbody id="cart-rows"></tbody>
+        </table>
+        <div style="display:flex;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap">
+          <a class="btn btn-outline" href="shop.html">← Continue Shopping</a>
+          <button class="btn btn-outline" id="clear-cart">Clear Cart</button>
+        </div>
+      </div>
+
+      <aside class="summary-card">
+        <h3 style="margin-top:0">Order Summary</h3>
+        <div class="coupon-row">
+          <input id="coupon-input" placeholder="Coupon code">
+          <button class="btn btn-primary btn-sm" id="apply-coupon">Apply</button>
+        </div>
+        <p class="muted" style="font-size:.8rem;margin:0 0 8px">Try: GPD10 · CLASSIC20 · FREESHIP · GOLD50</p>
+
+        <div class="field" style="margin:14px 0">
+          <label>Estimate shipping to</label>
+          <select id="ship-zone"></select>
+        </div>
+
+        <div class="summary-row"><span>Subtotal</span><b id="sum-subtotal"></b></div>
+        <div class="summary-row" id="row-discount" style="color:var(--good)"><span>Discount</span><b id="sum-discount"></b></div>
+        <div class="summary-row"><span>Shipping</span><b id="sum-shipping"></b></div>
+        <div class="summary-row total"><span>Total</span><span id="sum-total"></span></div>
+        <p class="muted" style="font-size:.8rem" id="freeship-note"></p>
+        <a class="btn btn-gold btn-block" href="checkout.html" style="margin-top:12px">🔒 Secure Checkout</a>
+        <div class="pay-logos" style="justify-content:center;margin-top:14px">
+          <span class="pay-logo">VISA</span><span class="pay-logo">MC</span><span class="pay-logo">PayPal</span><span class="pay-logo">MoMo</span>
+        </div>
+      </aside>
+    </div>
+
+    <div class="section" style="padding-bottom:0" id="cart-reco">
+      <div class="section-head"><div><span class="kicker">Before You Go</span><h2>You May Also Love</h2></div></div>
+      <div class="product-grid" id="reco-grid"></div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/cart.js"></script>
+</body>
+</html>

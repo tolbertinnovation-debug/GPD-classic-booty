@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — GPD Classic Booty</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin">
+
+<!-- LOGIN GATE -->
+<div id="admin-login" class="admin-login hidden">
+  <div class="auth-card">
+    <img src="assets/img/logo.svg" alt="GPD Classic Booty" style="height:48px;margin:0 auto 22px">
+    <h2 class="text-center" style="font-size:1.3rem">Admin Sign In</h2>
+    <form id="admin-login-form">
+      <div class="field mb-2"><label>Email</label><input id="ad-email" type="email" value="admin@gpdclassicbooty.com" required></div>
+      <div class="field mb-2"><label>Password</label><input id="ad-pass" type="password" placeholder="admin123" required></div>
+      <button class="btn btn-primary btn-block" type="submit">Sign In</button>
+      <p class="muted text-center" style="font-size:.8rem;margin-top:14px">Demo credentials: admin@gpdclassicbooty.com / admin123</p>
+    </form>
+  </div>
+</div>
+
+<!-- SHELL -->
+<div id="admin-shell" class="admin-shell hidden">
+  <aside class="admin-side">
+    <div class="logo"><img src="assets/img/logo.svg" alt="GPD" style="height:40px;filter:invert(1) brightness(1.5)"></div>
+    <nav id="admin-nav">
+      <button data-sec="dashboard" class="active">📊 Dashboard</button>
+      <button data-sec="products">🏷 Products</button>
+      <button data-sec="categories">🗂 Categories</button>
+      <button data-sec="inventory">📦 Inventory</button>
+      <button data-sec="orders">🧾 Orders</button>
+      <button data-sec="customers">👥 Customers</button>
+      <button data-sec="coupons">🎟 Coupons</button>
+      <button data-sec="blog">✍️ Blog</button>
+      <button data-sec="settings">⚙️ Settings</button>
+    </nav>
+    <div class="foot">
+      <a href="index.html" style="color:var(--gold-light)">← View storefront</a><br>
+      <button id="admin-logout" style="background:none;border:none;color:rgba(255,255,255,.5);padding:6px 0;cursor:pointer">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <h1 id="admin-title">Dashboard</h1>
+      <span class="muted" id="admin-date"></span>
+    </div>
+    <div class="admin-sec active" id="asec-dashboard"></div>
+    <div class="admin-sec" id="asec-products"></div>
+    <div class="admin-sec" id="asec-categories"></div>
+    <div class="admin-sec" id="asec-inventory"></div>
+    <div class="admin-sec" id="asec-orders"></div>
+    <div class="admin-sec" id="asec-customers"></div>
+    <div class="admin-sec" id="asec-coupons"></div>
+    <div class="admin-sec" id="asec-blog"></div>
+    <div class="admin-sec" id="asec-settings"></div>
+  </main>
+</div>
+
+<div class="viz-tooltip" id="viz-tip"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

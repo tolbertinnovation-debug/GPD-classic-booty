@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Gold Journal — Fashion Blog | GPD Classic Booty</title>
+<meta name="description" content="Style guides, trend reports and care tips from the GPD Classic Booty editorial team.">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="page-head">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> / Blog</div>
+    <h1>The Gold Journal</h1>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="blog-grid" id="blog-grid"></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("blog-grid").innerHTML = GPD.BLOG_POSTS.map(b => `
+    <a class="blog-card" href="blog-post.html?id=${b.id}">
+      <img src="${GPD.bannerImage(b.cat, b.tint[0], b.tint[1], 640, 400)}" alt="${b.title}">
+      <div class="body">
+        <div class="meta">${b.cat} · ${b.date}</div>
+        <h3>${b.title}</h3>
+        <p class="muted" style="font-size:.92rem">${b.excerpt}</p>
+        <span class="link-arrow">Read article →</span>
+      </div>
+    </a>`).join("");
+});
+</script>
+</body>
+</html>

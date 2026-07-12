@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop All — Clothing, Shoes, Bags, Watches & Beauty | GPD Classic Booty</title>
+<meta name="description" content="Browse the full GPD Classic Booty collection: men's & women's clothing, shoes, sneakers, bags, watches, jewelry, sportswear and beauty. Filter by size, color, price and rating.">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="page-head">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> / Shop</div>
+    <h1 id="shop-title">Shop the Collection</h1>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container shop-layout">
+    <aside class="filters" id="filters" aria-label="Product filters">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0;font-size:1.1rem">Filters</h3>
+        <button class="btn btn-sm btn-outline" id="clear-filters">Clear</button>
+      </div>
+      <div class="filter-group">
+        <h4>Category</h4>
+        <div id="f-cats"></div>
+      </div>
+      <div class="filter-group">
+        <h4>Price (USD)</h4>
+        <div class="price-inputs">
+          <input type="number" id="f-min" placeholder="Min" min="0">
+          <span>–</span>
+          <input type="number" id="f-max" placeholder="Max" min="0">
+        </div>
+      </div>
+      <div class="filter-group">
+        <h4>Size</h4>
+        <div class="size-chips" id="f-sizes"></div>
+      </div>
+      <div class="filter-group">
+        <h4>Color</h4>
+        <div class="color-dots" id="f-colors"></div>
+      </div>
+      <div class="filter-group">
+        <h4>Rating</h4>
+        <div id="f-rating">
+          <label><input type="radio" name="rating" value="0" checked> All ratings</label>
+          <label><input type="radio" name="rating" value="4.5"> ★ 4.5 & up</label>
+          <label><input type="radio" name="rating" value="4"> ★ 4.0 & up</label>
+        </div>
+      </div>
+      <div class="filter-group">
+        <h4>Offers</h4>
+        <label><input type="checkbox" id="f-sale"> On sale</label>
+        <label><input type="checkbox" id="f-new"> New arrivals</label>
+        <label><input type="checkbox" id="f-best"> Best sellers</label>
+      </div>
+    </aside>
+    <div class="scrim" id="filter-scrim"></div>
+
+    <div>
+      <div class="shop-toolbar">
+        <button class="btn btn-outline btn-sm filters-open-btn" id="filters-open">☰ Filters</button>
+        <span class="count" id="result-count"></span>
+        <input type="search" id="shop-search" placeholder="Search in shop…" aria-label="Search products">
+        <select id="shop-sort" aria-label="Sort products">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="newest">Newest</option>
+          <option value="name">Name A–Z</option>
+        </select>
+        <div class="view-toggle" role="group" aria-label="View">
+          <button id="view-grid" class="active" aria-label="Grid view">▦</button>
+          <button id="view-list" aria-label="List view">☰</button>
+        </div>
+      </div>
+      <div class="product-grid" id="shop-grid"></div>
+      <div class="empty-state hidden" id="shop-empty">
+        <div class="big">🛍️</div>
+        <h3>No products found</h3>
+        <p class="muted">Try adjusting your filters or search terms.</p>
+        <button class="btn btn-primary" id="empty-clear">Clear all filters</button>
+      </div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shop.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Article — The Gold Journal | GPD Classic Booty</title>
+<meta name="description" content="Style stories from the GPD Classic Booty editorial team.">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="page-head">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> / <a href="blog.html">Blog</a> / <span id="bp-crumb">Article</span></div>
+    <h1 id="bp-title">Article</h1>
+    <p id="bp-meta" style="color:rgba(255,255,255,.6);margin:8px 0 0"></p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container" style="max-width:820px">
+    <img id="bp-hero" alt="" style="border-radius:16px;margin-bottom:30px;width:100%">
+    <div class="prose" id="bp-body"></div>
+    <div class="mt-4">
+      <h3>Shop this story</h3>
+      <div class="product-grid" style="grid-template-columns:repeat(4,1fr)" id="bp-products"></div>
+    </div>
+    <div class="mt-4">
+      <h3>More from the Journal</h3>
+      <div class="blog-grid" id="bp-more"></div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const id = new URLSearchParams(location.search).get("id");
+  const post = GPD.BLOG_POSTS.find(b => b.id === id) || GPD.BLOG_POSTS[0];
+  document.title = post.title + " — The Gold Journal | GPD Classic Booty";
+  document.getElementById("bp-crumb").textContent = post.title;
+  document.getElementById("bp-title").textContent = post.title;
+  document.getElementById("bp-meta").textContent = `${post.cat} · ${post.date} · By ${post.author}`;
+  document.getElementById("bp-hero").src = GPD.bannerImage(post.cat, post.tint[0], post.tint[1], 1100, 500);
+  document.getElementById("bp-body").innerHTML = post.body.split("\n\n").map(p => `<p>${p}</p>`).join("");
+  document.getElementById("bp-products").innerHTML = GPD.recommend(4).map(GPD.productCard).join("");
+  document.getElementById("bp-more").innerHTML = GPD.BLOG_POSTS.filter(b => b.id !== post.id).slice(0, 3).map(b => `
+    <a class="blog-card" href="blog-post.html?id=${b.id}">
+      <img src="${GPD.bannerImage(b.cat, b.tint[0], b.tint[1], 640, 400)}" alt="${b.title}">
+      <div class="body"><div class="meta">${b.cat} · ${b.date}</div><h3>${b.title}</h3></div>
+    </a>`).join("");
+});
+</script>
+</body>
+</html>

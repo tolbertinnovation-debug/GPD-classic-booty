@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPD Classic Booty — Luxury Fashion, Shoes, Bags & Beauty | Monrovia, Liberia</title>
+<meta name="description" content="Shop luxury fashion at GPD Classic Booty: men's & women's clothing, sneakers, bags, watches, jewelry and beauty. Free shipping over $100. Pay with Visa, PayPal, MTN & Orange Money.">
+<meta name="keywords" content="fashion Liberia, luxury clothing Monrovia, sneakers, bags, watches, jewelry, beauty, GPD Classic Booty">
+<meta property="og:title" content="GPD Classic Booty — Luxury Fashion & Lifestyle">
+<meta property="og:description" content="Luxury fashion from Monrovia to the world. Clothing, shoes, bags, watches, jewelry & beauty.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "GPD Classic Booty",
+  "description": "Luxury fashion and lifestyle brand — clothing, shoes, bags, accessories and beauty.",
+  "address": { "@type": "PostalAddress", "streetAddress": "Broad Street", "addressLocality": "Monrovia", "addressCountry": "LR" },
+  "email": "hello@gpdclassicbooty.com",
+  "telephone": "+231770000000"
+}
+</script>
+</head>
+<body>
+<div id="site-header"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <p class="hero-eyebrow">New Season · Gold Standard Collection</p>
+      <h1>Dress Like the <em>Main Character</em></h1>
+      <p>Luxury clothing, sneakers, bags, watches and beauty — curated in Monrovia, delivered worldwide. Premium quality without the premium attitude.</p>
+      <div class="hero-cta">
+        <a href="shop.html" class="btn btn-gold">Shop the Collection</a>
+        <a href="lookbook.html" class="btn btn-light">View Lookbook</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>25k+</b><span>Happy Customers</span></div>
+        <div><b>40+</b><span>Countries Served</span></div>
+        <div><b>4.8★</b><span>Average Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" id="hero-visual"></div>
+  </div>
+</section>
+
+<!-- PROMO TILES -->
+<section class="section">
+  <div class="container">
+    <div class="promo-grid">
+      <a class="promo-tile gold" href="shop.html?filter=sale">
+        <span class="tag">Up to 40% Off</span>
+        <h3>Mid-Season Sale</h3>
+        <p>Best sellers at their lowest prices of the year.</p>
+      </a>
+      <a class="promo-tile" href="shop.html?cat=sneakers">
+        <span class="tag">Just Dropped</span>
+        <h3>Sneaker Vault</h3>
+        <p>Limited pairs. Gold details. Gone fast.</p>
+      </a>
+      <a class="promo-tile cream" href="shop.html?cat=beauty">
+        <span class="tag">2 for 1</span>
+        <h3>Golden Glow Beauty</h3>
+        <p>Serums, scents & sets with a golden touch.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FLASH SALE -->
+<section class="container">
+  <div class="flash-bar">
+    <div>
+      <span class="kicker" style="color:var(--gold-light);letter-spacing:3px;text-transform:uppercase;font-size:.75rem;font-weight:700">⚡ Flash Sale</span>
+      <h3 style="color:#fff;margin:4px 0 0">Extra 20% off orders over $150 — code <span style="color:var(--gold-light)">CLASSIC20</span></h3>
+    </div>
+    <div class="countdown" id="countdown"></div>
+    <a class="btn btn-gold" href="shop.html?filter=sale">Shop Flash Sale</a>
+  </div>
+</section>
+
+<!-- FEATURED CAROUSEL -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="kicker">Handpicked</span><h2>Featured Products</h2></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-outline btn-sm" id="feat-prev" aria-label="Previous">←</button>
+        <button class="btn btn-outline btn-sm" id="feat-next" aria-label="Next">→</button>
+      </div>
+    </div>
+    <div style="overflow:hidden">
+      <div id="featured-track" style="display:flex;gap:22px;transition:transform .45s ease"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section section-cream">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="kicker">Explore</span><h2>Shop by Category</h2></div>
+      <a class="link-arrow" href="shop.html">View all →</a>
+    </div>
+    <div class="cat-grid" id="cat-grid"></div>
+  </div>
+</section>
+
+<!-- BEST SELLERS -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="kicker">Customer Favorites</span><h2 id="t-best">Best Sellers</h2></div>
+      <a class="link-arrow" href="shop.html?filter=best">View all →</a>
+    </div>
+    <div class="product-grid" id="best-grid"></div>
+  </div>
+</section>
+
+<!-- COLLECTION BANNERS -->
+<section class="section">
+  <div class="container collection-split">
+    <a class="collection-banner" href="shop.html?cat=mens-clothing" id="banner-men">
+      <div class="inner">
+        <span class="kicker" style="color:var(--gold-light)">For Him</span>
+        <h3>Men's Collection</h3>
+        <p>Tailoring, streetwear and everything between.</p>
+        <span class="btn btn-light btn-sm">Shop Men</span>
+      </div>
+    </a>
+    <a class="collection-banner" href="shop.html?cat=womens-clothing" id="banner-women">
+      <div class="inner">
+        <span class="kicker" style="color:var(--gold-light)">For Her</span>
+        <h3>Women's Collection</h3>
+        <p>From silk blouses to show-stopping gowns.</p>
+        <span class="btn btn-light btn-sm">Shop Women</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- NEW ARRIVALS -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="kicker">Fresh This Week</span><h2 id="t-new">New Arrivals</h2></div>
+      <a class="link-arrow" href="shop.html?filter=new">View all →</a>
+    </div>
+    <div class="product-grid" id="new-grid"></div>
+  </div>
+</section>
+
+<!-- SHOES + ACCESSORIES BANNERS -->
+<section class="section" style="padding-top:0">
+  <div class="container collection-split">
+    <a class="collection-banner" href="shop.html?cat=shoes" id="banner-shoes" style="min-height:300px">
+      <div class="inner">
+        <span class="kicker" style="color:var(--gold-light)">Step Up</span>
+        <h3>Shoes & Sneakers</h3>
+        <p>From Italian loafers to limited-drop highs.</p>
+        <span class="btn btn-light btn-sm">Shop Shoes</span>
+      </div>
+    </a>
+    <a class="collection-banner" href="shop.html?cat=accessories" id="banner-acc" style="min-height:300px">
+      <div class="inner">
+        <span class="kicker" style="color:var(--gold-light)">Finishing Touches</span>
+        <h3>Accessories</h3>
+        <p>Watches, shades, scarves & gold-trimmed details.</p>
+        <span class="btn btn-light btn-sm">Shop Accessories</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- RECOMMENDATIONS -->
+<section class="section section-cream">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="kicker">AI-Powered · Picked For You</span><h2>You May Also Love</h2></div>
+    </div>
+    <div class="product-grid" id="reco-grid"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="kicker">25,000+ five-star moments</span><h2>What Our Customers Say</h2></div>
+    </div>
+    <div class="testi-grid" id="testi-grid"></div>
+  </div>
+</section>
+
+<!-- INSTAGRAM GALLERY -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="kicker">@gpdclassicbooty</span><h2>Styled By You</h2></div>
+      <a class="link-arrow" href="lookbook.html">Full lookbook →</a>
+    </div>
+    <div class="insta-grid" id="insta-grid"></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="section">
+  <div class="container">
+    <div class="newsletter">
+      <span class="kicker" style="color:var(--gold-light);letter-spacing:4px;text-transform:uppercase;font-size:.75rem;font-weight:700">Join the Gold List</span>
+      <h2>Get 15% Off Your First Order</h2>
+      <p style="color:rgba(255,255,255,.7)">Early access to drops, private sales and style notes. No spam — just gold.</p>
+      <form class="js-newsletter">
+        <input type="email" placeholder="Your email address" required>
+        <button class="btn btn-gold" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="trust-strip">
+      <div class="trust-item"><div class="ico">🚚</div><div><b>Free Shipping</b><small>On all orders over $100</small></div></div>
+      <div class="trust-item"><div class="ico">↩️</div><div><b>30-Day Returns</b><small>Easy, no-drama refunds</small></div></div>
+      <div class="trust-item"><div class="ico">🔒</div><div><b>Secure Checkout</b><small>SSL-encrypted payments</small></div></div>
+      <div class="trust-item"><div class="ico">💬</div><div><b>Live Support</b><small>Real stylists, fast replies</small></div></div>
+    </div>
+    <div style="display:flex;justify-content:center;margin-top:36px">
+      <div class="pay-logos">
+        <span class="pay-logo">VISA</span><span class="pay-logo">Mastercard</span><span class="pay-logo">PayPal</span>
+        <span class="pay-logo">Stripe</span><span class="pay-logo">MTN MoMo</span><span class="pay-logo">Orange Money</span>
+        <span class="pay-logo">Lonestar Cell</span><span class="pay-logo">Cash on Delivery</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

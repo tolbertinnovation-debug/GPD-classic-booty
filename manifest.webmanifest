@@ -1,0 +1,14 @@
+{
+  "name": "GPD Classic Booty — Luxury Fashion & Lifestyle",
+  "short_name": "GPD Classic",
+  "description": "Luxury clothing, shoes, bags, watches, jewelry and beauty — from Monrovia to the world.",
+  "start_url": "index.html",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    { "src": "assets/img/icon-512.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
